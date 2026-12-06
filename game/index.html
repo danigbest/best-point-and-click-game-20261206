@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentera Terakhir — The Last Lantern</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #17101c;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #f5e9d0;
+  }
+  #app {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 0;
+  }
+  #scene-wrap {
+    position: relative;
+    width: 1280px;
+    height: 620px;
+  }
+  #scene {
+    display: block;
+    width: 1280px;
+    height: 620px;
+  }
+  #mute-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(20, 14, 8, 0.8);
+    color: #ffe9a8;
+    border: 1px solid #e8b64c;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  #bottom-bar {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    background: #241a12;
+    border-top: 3px solid #e8b64c;
+    padding: 14px 18px 18px;
+    min-height: 180px;
+  }
+  #dialogue-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #objective-line {
+    font-size: 15px;
+    font-style: italic;
+    color: #ffd76a;
+  }
+  #dialogue-bar {
+    flex: 1;
+    background: #17100a;
+    border: 1px solid #6d4426;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 22px;
+    line-height: 1.45;
+  }
+  #dialogue-speaker {
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  #dialogue-speaker.darmo { color: #8ecae6; }
+  #dialogue-speaker.kirana { color: #ffb84d; }
+  #inventory-strip {
+    width: 380px;
+    flex-shrink: 0;
+    background: #17100a;
+    border: 1px solid #6d4426;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  #inventory-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #c9a227;
+    font-weight: bold;
+  }
+  .inventory-slot {
+    flex: 1;
+    background: #241a12;
+    border: 2px solid #6d4426;
+    border-radius: 8px;
+    padding: 8px 4px 6px;
+    cursor: pointer;
+    color: #f5e9d0;
+    font-family: Georgia, serif;
+  }
+  .inventory-slot canvas {
+    display: block;
+    margin: 0 auto;
+  }
+  .inventory-label {
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+  }
+  .inventory-slot.selected {
+    border-color: #ffd76a;
+    box-shadow: 0 0 12px rgba(255, 215, 106, 0.7);
+  }
+  .inventory-slot.spent { opacity: 0.75; }
+  #ending {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 8, 20, 0.55);
+  }
+  #ending[hidden] { display: none; }
+  .ending-card {
+    background: #241a12;
+    border: 3px solid #e8b64c;
+    border-radius: 14px;
+    padding: 34px 48px;
+    text-align: center;
+    max-width: 640px;
+    box-shadow: 0 0 60px rgba(255, 184, 77, 0.45);
+  }
+  .ending-card h1 {
+    margin: 0 0 12px;
+    font-size: 40px;
+    color: #ffd76a;
+  }
+  .ending-card p {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 10px 0;
+  }
+  .ending-quote {
+    font-style: italic;
+    color: #8ecae6;
+  }
+  #play-again {
+    margin-top: 14px;
+    background: #e8b64c;
+    color: #241a12;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
